@@ -20,30 +20,58 @@
 
 1. For current versions, see the releases tab. 
 2. Starting with 5.2, we have added a TMS postscript, which means that the utility is compatible with a specific enterprise version. 
-3. If you are in doubt about which version to use, check with the support staff. support@yoonion.ru
+3. If you are in doubt about which version to use, check with the support staff: support@testit.software or https://help.testit.software/help
 
 
 ### Installation
 
-#### Maven users
+For current releases use [JitPack](https://jitpack.io/#testit-tms/api-client-kotlin).  
+Coordinates: `com.github.testit-tms.api-client-kotlin:testit-api-client-kotlin:<tag>`  
+(replace `<tag>`, e.g. `0.10.0` for Cloud or `0.10.0-TMS-5.8` for enterprise).
 
-Add this dependency to your project's POM:
+#### Gradle (Kotlin DSL)
 
-```xml
-<dependency>
-    <groupId>ru.testit</groupId>
-    <artifactId>testit-api-client-kotlin</artifactId>
-    <version>LATEST_VERSION</version>
-    <scope>compile</scope>
-</dependency>
+```kotlin
+repositories {
+    mavenCentral()
+    maven { url = uri("https://jitpack.io") }
+}
+
+dependencies {
+    implementation("com.github.testit-tms.api-client-kotlin:testit-api-client-kotlin:0.10.0")
+}
 ```
 
-#### Gradle users
-
-Add this dependency to your project's build file:
+#### Gradle (Groovy)
 
 ```groovy
-implementation "ru.testit:testit-api-client-kotlin:LATEST_VERSION"
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation 'com.github.testit-tms.api-client-kotlin:testit-api-client-kotlin:0.10.0'
+}
+```
+
+#### Maven
+
+```xml
+<repositories>
+  <repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+  </repository>
+</repositories>
+
+<dependencies>
+  <dependency>
+    <groupId>com.github.testit-tms.api-client-kotlin</groupId>
+    <artifactId>testit-api-client-kotlin</artifactId>
+    <version>0.10.0</version>
+  </dependency>
+</dependencies>
 ```
 
 

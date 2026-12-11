@@ -82,7 +82,10 @@ publishing {
 }
 
 tasks.withType<Sign>().configureEach {
-    onlyIf { !version.toString().endsWith("-SNAPSHOT") }
+    onlyIf {
+        !version.toString().endsWith("-SNAPSHOT")
+            && System.getProperty("disableSign") != "true"
+    }
 }
 
 
