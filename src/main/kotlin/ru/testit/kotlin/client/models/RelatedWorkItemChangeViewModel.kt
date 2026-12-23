@@ -22,18 +22,22 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param title 
- * @param url 
+ * @param globalId 
+ * @param name 
+ * @param externalId 
  */
 
 
-data class PreviewsIssueLinkApiResult (
+data class RelatedWorkItemChangeViewModel (
 
-    @Json(name = "title")
-    val title: kotlin.String,
+    @Json(name = "globalId")
+    val globalId: kotlin.Long,
 
-    @Json(name = "url")
-    val url: kotlin.String
+    @Json(name = "name")
+    val name: kotlin.String,
+
+    @Json(name = "externalId")
+    val externalId: kotlin.String? = null
 
 ) {
 

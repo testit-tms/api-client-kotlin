@@ -46,6 +46,7 @@ import com.squareup.moshi.JsonClass
  * @param title 
  * @param description 
  * @param externalKey 
+ * @param autoTestCaseGlobalId Global identifier of the auto test case work item linked with the autotest
  * @param modifiedDate 
  * @param modifiedById 
  * @param lastTestRunId 
@@ -117,6 +118,10 @@ data class AutoTestApiResult (
 
     @Json(name = "externalKey")
     val externalKey: kotlin.String? = null,
+
+    /* Global identifier of the auto test case work item linked with the autotest */
+    @Json(name = "autoTestCaseGlobalId")
+    val autoTestCaseGlobalId: kotlin.Long? = null,
 
     @Json(name = "modifiedDate")
     val modifiedDate: java.time.OffsetDateTime? = null,

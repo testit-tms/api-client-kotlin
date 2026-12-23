@@ -22,7 +22,7 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * Values: ExportXlsxTestResultsByTestPlan,ExportXlsxWorkItemsByProject,ExportXlsxTestPointsByTestPlan,ExportXlsxWorkItemLinks,ExportJsonProject,ExportZipProject,ExportJsonProjectWithTestPlans,ExportZipProjectWithTestPlans,ImportJsonProject,ImportZipProject,ImportXlsxProject,ImportTestRailXmlProject,PurgeProject,ExportProjects,ImportProjects,PurgeEntities,DeleteCompletedJobs,CopySections,DeleteSection,ImportAutoTestsReport
+ * Values: ExportXlsxTestResultsByTestPlan,ExportXlsxWorkItemsByProject,ExportXlsxTestPointsByTestPlan,ExportXlsxWorkItemLinks,ExportJsonProject,ExportZipProject,ExportJsonProjectWithTestPlans,ExportZipProjectWithTestPlans,ImportJsonProject,ImportZipProject,ImportXlsxProject,ImportTestRailXmlProject,PurgeProject,ExportProjects,ImportProjects,PurgeEntities,DeleteCompletedJobs,CopySections,DeleteSection,ImportAutoTestsReport,AnalyzeAutoTestLayers,ActualizeWorkItemIterations,ActualizeWorkItemParameters
  */
 
 @JsonClass(generateAdapter = false)
@@ -86,7 +86,16 @@ enum class BackgroundJobType(val value: kotlin.String) {
     DeleteSection("DeleteSection"),
 
     @Json(name = "ImportAutoTestsReport")
-    ImportAutoTestsReport("ImportAutoTestsReport");
+    ImportAutoTestsReport("ImportAutoTestsReport"),
+
+    @Json(name = "AnalyzeAutoTestLayers")
+    AnalyzeAutoTestLayers("AnalyzeAutoTestLayers"),
+
+    @Json(name = "ActualizeWorkItemIterations")
+    ActualizeWorkItemIterations("ActualizeWorkItemIterations"),
+
+    @Json(name = "ActualizeWorkItemParameters")
+    ActualizeWorkItemParameters("ActualizeWorkItemParameters");
 
     /**
      * Override [toString()] to avoid using the enum variable name as the value, and instead use

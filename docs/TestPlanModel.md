@@ -20,6 +20,8 @@
 | **lockedDate** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) |  |  [optional] |
 | **lockedById** | [**java.util.UUID**](java.util.UUID.md) |  |  [optional] |
 | **tags** | [**kotlin.collections.List&lt;TagModel&gt;**](TagModel.md) |  |  [optional] |
+| **url** | **kotlin.String** |  |  [optional] |
+| **bindDefectsToExternalIssueEnabled** | **kotlin.Boolean** | Null does not change the setting, false disables the linking |  [optional] |
 | **startDate** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | Used for analytics |  [optional] |
 | **endDate** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | Used for analytics |  [optional] |
 | **description** | **kotlin.String** |  |  [optional] |

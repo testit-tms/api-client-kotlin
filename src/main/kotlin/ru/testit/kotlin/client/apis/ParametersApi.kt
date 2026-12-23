@@ -212,7 +212,7 @@ open class ParametersApi(basePath: kotlin.String = defaultBasePath, client: Call
      * GET /api/v2/parameters/groups
      * Get parameters as group
      *  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
-     * @param parameterKeyIds  (optional)
+     * @param workItemParameterIds  (optional)
      * @param name  (optional)
      * @param isDeleted  (optional)
      * @param projectIds  (optional)
@@ -231,9 +231,9 @@ open class ParametersApi(basePath: kotlin.String = defaultBasePath, client: Call
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun apiV2ParametersGroupsGet(parameterKeyIds: kotlin.collections.Set<java.util.UUID>? = null, name: kotlin.String? = null, isDeleted: kotlin.Boolean? = null, projectIds: kotlin.collections.List<java.util.UUID?>? = null, skip: kotlin.Int? = null, take: kotlin.Int? = null, orderBy: kotlin.String? = null, searchField: kotlin.String? = null, searchValue: kotlin.String? = null) : kotlin.collections.List<ParameterGroupApiResult> {
+    fun apiV2ParametersGroupsGet(workItemParameterIds: kotlin.collections.Set<java.util.UUID>? = null, name: kotlin.String? = null, isDeleted: kotlin.Boolean? = null, projectIds: kotlin.collections.List<java.util.UUID?>? = null, skip: kotlin.Int? = null, take: kotlin.Int? = null, orderBy: kotlin.String? = null, searchField: kotlin.String? = null, searchValue: kotlin.String? = null) : kotlin.collections.List<ParameterGroupApiResult> {
         @Suppress("DEPRECATION")
-        val localVarResponse = apiV2ParametersGroupsGetWithHttpInfo(parameterKeyIds = parameterKeyIds, name = name, isDeleted = isDeleted, projectIds = projectIds, skip = skip, take = take, orderBy = orderBy, searchField = searchField, searchValue = searchValue)
+        val localVarResponse = apiV2ParametersGroupsGetWithHttpInfo(workItemParameterIds = workItemParameterIds, name = name, isDeleted = isDeleted, projectIds = projectIds, skip = skip, take = take, orderBy = orderBy, searchField = searchField, searchValue = searchValue)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.List<ParameterGroupApiResult>
@@ -254,7 +254,7 @@ open class ParametersApi(basePath: kotlin.String = defaultBasePath, client: Call
      * GET /api/v2/parameters/groups
      * Get parameters as group
      *  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
-     * @param parameterKeyIds  (optional)
+     * @param workItemParameterIds  (optional)
      * @param name  (optional)
      * @param isDeleted  (optional)
      * @param projectIds  (optional)
@@ -270,9 +270,9 @@ open class ParametersApi(basePath: kotlin.String = defaultBasePath, client: Call
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun apiV2ParametersGroupsGetWithHttpInfo(parameterKeyIds: kotlin.collections.Set<java.util.UUID>?, name: kotlin.String?, isDeleted: kotlin.Boolean?, projectIds: kotlin.collections.List<java.util.UUID?>?, skip: kotlin.Int?, take: kotlin.Int?, orderBy: kotlin.String?, searchField: kotlin.String?, searchValue: kotlin.String?) : ApiResponse<kotlin.collections.List<ParameterGroupApiResult>?> {
+    fun apiV2ParametersGroupsGetWithHttpInfo(workItemParameterIds: kotlin.collections.Set<java.util.UUID>?, name: kotlin.String?, isDeleted: kotlin.Boolean?, projectIds: kotlin.collections.List<java.util.UUID?>?, skip: kotlin.Int?, take: kotlin.Int?, orderBy: kotlin.String?, searchField: kotlin.String?, searchValue: kotlin.String?) : ApiResponse<kotlin.collections.List<ParameterGroupApiResult>?> {
         @Suppress("DEPRECATION")
-        val localVariableConfig = apiV2ParametersGroupsGetRequestConfig(parameterKeyIds = parameterKeyIds, name = name, isDeleted = isDeleted, projectIds = projectIds, skip = skip, take = take, orderBy = orderBy, searchField = searchField, searchValue = searchValue)
+        val localVariableConfig = apiV2ParametersGroupsGetRequestConfig(workItemParameterIds = workItemParameterIds, name = name, isDeleted = isDeleted, projectIds = projectIds, skip = skip, take = take, orderBy = orderBy, searchField = searchField, searchValue = searchValue)
 
         return request<Unit, kotlin.collections.List<ParameterGroupApiResult>>(
             localVariableConfig
@@ -282,7 +282,7 @@ open class ParametersApi(basePath: kotlin.String = defaultBasePath, client: Call
     /**
      * To obtain the request config of the operation apiV2ParametersGroupsGet
      *
-     * @param parameterKeyIds  (optional)
+     * @param workItemParameterIds  (optional)
      * @param name  (optional)
      * @param isDeleted  (optional)
      * @param projectIds  (optional)
@@ -294,12 +294,12 @@ open class ParametersApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @return RequestConfig
      */
     @Deprecated(message = "This operation is deprecated.")
-    fun apiV2ParametersGroupsGetRequestConfig(parameterKeyIds: kotlin.collections.Set<java.util.UUID>?, name: kotlin.String?, isDeleted: kotlin.Boolean?, projectIds: kotlin.collections.List<java.util.UUID?>?, skip: kotlin.Int?, take: kotlin.Int?, orderBy: kotlin.String?, searchField: kotlin.String?, searchValue: kotlin.String?) : RequestConfig<Unit> {
+    fun apiV2ParametersGroupsGetRequestConfig(workItemParameterIds: kotlin.collections.Set<java.util.UUID>?, name: kotlin.String?, isDeleted: kotlin.Boolean?, projectIds: kotlin.collections.List<java.util.UUID?>?, skip: kotlin.Int?, take: kotlin.Int?, orderBy: kotlin.String?, searchField: kotlin.String?, searchValue: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                if (parameterKeyIds != null) {
-                    put("parameterKeyIds", toMultiValue(parameterKeyIds.toList(), "multi"))
+                if (workItemParameterIds != null) {
+                    put("workItemParameterIds", toMultiValue(workItemParameterIds.toList(), "multi"))
                 }
                 if (name != null) {
                     put("name", listOf(name.toString()))

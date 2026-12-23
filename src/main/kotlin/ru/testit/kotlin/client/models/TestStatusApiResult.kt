@@ -23,33 +23,38 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param id 
- * @param name 
- * @param type Collection of possible status types
- * @param isSystem 
- * @param code 
- * @param description 
+ * @param id Identifier of the test status.
+ * @param name Name of the test status.
+ * @param type Type of the test status.
+ * @param isSystem Indicates whether the test status is a system one.
+ * @param code Code of the test status.
+ * @param description Description of the test status.
  */
 
 
 data class TestStatusApiResult (
 
+    /* Identifier of the test status. */
     @Json(name = "id")
     val id: java.util.UUID,
 
+    /* Name of the test status. */
     @Json(name = "name")
     val name: kotlin.String,
 
-    /* Collection of possible status types */
+    /* Type of the test status. */
     @Json(name = "type")
     val type: TestStatusApiType,
 
+    /* Indicates whether the test status is a system one. */
     @Json(name = "isSystem")
     val isSystem: kotlin.Boolean,
 
+    /* Code of the test status. */
     @Json(name = "code")
     val code: kotlin.String,
 
+    /* Description of the test status. */
     @Json(name = "description")
     val description: kotlin.String? = null
 

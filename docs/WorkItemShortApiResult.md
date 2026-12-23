@@ -20,7 +20,7 @@
 | **priority** | [**WorkItemPriorityModel**](WorkItemPriorityModel.md) | Work Item priority level |  |
 | **sourceType** | [**WorkItemSourceTypeModel**](WorkItemSourceTypeModel.md) | Work Item priority level |  |
 | **isDeleted** | **kotlin.Boolean** | Flag determining whether Work Item is deleted |  |
-| **iterations** | [**kotlin.collections.List&lt;IterationApiResult&gt;**](IterationApiResult.md) | Set of iterations related to Work Item |  |
+| **iterations** | [**kotlin.collections.List&lt;IterationApiResult&gt;**](IterationApiResult.md) | Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations. |  |
 | **links** | [**kotlin.collections.List&lt;LinkShortApiResult&gt;**](LinkShortApiResult.md) | Set of links related to Work Item |  |
 | **medianDuration** | **kotlin.Long** | Work Item median duration |  [optional] |
 | **attributes** | [**kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**](kotlin.Any.md) | Work Item attributes |  [optional] |

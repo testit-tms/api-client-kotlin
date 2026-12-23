@@ -35,6 +35,8 @@ import com.squareup.moshi.JsonClass
  * @param hasAutomaticDurationTimer Boolean flag defines if test plan has automatic duration timer
  * @param attributes Key value pair of test plan custom attributes
  * @param tags Test plan tag names collection
+ * @param url Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them.
+ * @param bindDefectsToExternalIssueEnabled Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.
  */
 
 
@@ -86,7 +88,15 @@ data class UpdateTestPlanApiModel (
 
     /* Test plan tag names collection */
     @Json(name = "tags")
-    val tags: kotlin.collections.List<TagApiModel>? = null
+    val tags: kotlin.collections.List<TagApiModel>? = null,
+
+    /* Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them. */
+    @Json(name = "url")
+    val url: kotlin.String? = null,
+
+    /* Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified. */
+    @Json(name = "bindDefectsToExternalIssueEnabled")
+    val bindDefectsToExternalIssueEnabled: kotlin.Boolean? = null
 
 ) {
 

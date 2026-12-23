@@ -16,6 +16,7 @@
 package ru.testit.kotlin.client.models
 
 import ru.testit.kotlin.client.models.DateTimeRangeSelectorModel
+import ru.testit.kotlin.client.models.IFilter
 import ru.testit.kotlin.client.models.Int64RangeSelectorModel
 import ru.testit.kotlin.client.models.TestPointStatus
 import ru.testit.kotlin.client.models.WorkItemPriorityModel
@@ -49,6 +50,7 @@ import com.squareup.moshi.JsonClass
  * @param workItemCreatedByIds Specifies a work item creator IDs to search for
  * @param workItemModifiedDate Specifies a work item range of last modification date to search for
  * @param workItemModifiedByIds Specifies a work item last editor IDs to search for
+ * @param inquiryFilter Specifies inquiry filter over result.
  */
 
 
@@ -145,7 +147,11 @@ data class TestPlanTestPointsSearchApiModel (
 
     /* Specifies a work item last editor IDs to search for */
     @Json(name = "workItemModifiedByIds")
-    val workItemModifiedByIds: kotlin.collections.List<java.util.UUID>? = null
+    val workItemModifiedByIds: kotlin.collections.List<java.util.UUID>? = null,
+
+    /* Specifies inquiry filter over result. */
+    @Json(name = "inquiryFilter")
+    val inquiryFilter: IFilter? = null
 
 ) {
 

@@ -22,22 +22,15 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param number 
- * @param action 
- * @param expected 
+ * @param id Unique identifier of the related test case
  */
 
 
-data class WorkItemPreviewStepApiModel (
+data class RelatedTestCaseApiModel (
 
-    @Json(name = "number")
-    val number: kotlin.Int,
-
-    @Json(name = "action")
-    val action: kotlin.String,
-
-    @Json(name = "expected")
-    val expected: kotlin.String
+    /* Unique identifier of the related test case */
+    @Json(name = "id")
+    val id: java.util.UUID
 
 ) {
 

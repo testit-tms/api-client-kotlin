@@ -17,6 +17,7 @@ package ru.testit.kotlin.client.models
 
 import ru.testit.kotlin.client.models.AuditApiResult
 import ru.testit.kotlin.client.models.TestPlanTestPointsSectionSearchApiResult
+import ru.testit.kotlin.client.models.WorkItemEntityTypeApiModel
 import ru.testit.kotlin.client.models.WorkItemPriority
 import ru.testit.kotlin.client.models.WorkItemState
 
@@ -35,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param tags 
  * @param attributes 
  * @param isAutomated 
+ * @param type 
  * @param name 
  * @param priority 
  * @param section 
@@ -74,6 +76,9 @@ data class TestPlanTestPointsWorkItemSearchApiResult (
 
     @Json(name = "isAutomated")
     val isAutomated: kotlin.Boolean,
+
+    @Json(name = "type")
+    val type: WorkItemEntityTypeApiModel,
 
     @Json(name = "name")
     val name: kotlin.String,

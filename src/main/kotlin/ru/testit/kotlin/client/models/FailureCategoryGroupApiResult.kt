@@ -22,25 +22,25 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param count Group entries count
  * @param fieldValue Group field value
  * @param displayFieldValue Group display field value
+ * @param count Group entries count
  */
 
 
 data class FailureCategoryGroupApiResult (
 
-    /* Group entries count */
-    @Json(name = "count")
-    val count: kotlin.Int,
-
     /* Group field value */
     @Json(name = "fieldValue")
-    val fieldValue: kotlin.Any? = null,
+    val fieldValue: kotlin.Any?,
 
     /* Group display field value */
     @Json(name = "displayFieldValue")
-    val displayFieldValue: kotlin.Any? = null
+    val displayFieldValue: kotlin.Any?,
+
+    /* Group entries count */
+    @Json(name = "count")
+    val count: kotlin.Int
 
 ) {
 

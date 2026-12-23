@@ -17,6 +17,7 @@ package ru.testit.kotlin.client.models
 
 import ru.testit.kotlin.client.models.AutoTestStepApiModel
 import ru.testit.kotlin.client.models.LabelApiModel
+import ru.testit.kotlin.client.models.LayerApiModel
 import ru.testit.kotlin.client.models.LinkUpdateApiModel
 
 import com.squareup.moshi.Json
@@ -35,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param title Name of the autotest in autotest's card
  * @param description Description of the autotest in autotest's card
  * @param isFlaky Indicates if the autotest is marked as flaky
+ * @param layer Layer of the autotest. Assigns layer by rules if omitted.
  * @param resetLayer Indicates if the autotest layer should be reset.
  * @param steps Collection of the autotest steps
  * @param setup Collection of the autotest setup steps
@@ -88,6 +90,10 @@ data class AutoTestUpdateApiModel (
     /* Indicates if the autotest is marked as flaky */
     @Json(name = "isFlaky")
     val isFlaky: kotlin.Boolean? = null,
+
+    /* Layer of the autotest. Assigns layer by rules if omitted. */
+    @Json(name = "layer")
+    val layer: LayerApiModel? = null,
 
     /* Indicates if the autotest layer should be reset. */
     @Json(name = "resetLayer")

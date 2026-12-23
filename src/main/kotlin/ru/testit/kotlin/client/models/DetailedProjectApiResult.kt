@@ -17,6 +17,8 @@ package ru.testit.kotlin.client.models
 
 import ru.testit.kotlin.client.models.CustomAttributeApiResult
 import ru.testit.kotlin.client.models.ProjectType
+import ru.testit.kotlin.client.models.TestCaseCoverageMode
+import ru.testit.kotlin.client.models.TestStrategy
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -34,6 +36,8 @@ import com.squareup.moshi.JsonClass
  * @param globalId Global ID of the project
  * @param type Type of the project
  * @param workflowId ID of the workflow used in project
+ * @param testStrategy Test strategy of the project
+ * @param testCaseCoverageMode Coverage mode of test cases of the project
  * @param attributesScheme Collection of the project attributes
  * @param testPlansAttributesScheme Collection of the project test plans attributes
  * @param description Description of the project
@@ -87,6 +91,14 @@ data class DetailedProjectApiResult (
     /* ID of the workflow used in project */
     @Json(name = "workflowId")
     val workflowId: java.util.UUID,
+
+    /* Test strategy of the project */
+    @Json(name = "testStrategy")
+    val testStrategy: TestStrategy,
+
+    /* Coverage mode of test cases of the project */
+    @Json(name = "testCaseCoverageMode")
+    val testCaseCoverageMode: TestCaseCoverageMode,
 
     /* Collection of the project attributes */
     @Json(name = "attributesScheme")

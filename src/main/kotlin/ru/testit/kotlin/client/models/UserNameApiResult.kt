@@ -22,16 +22,18 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param id 
- * @param name 
+ * @param id Identifier of the user.
+ * @param name Name of the user. Absent when the user is not found.
  */
 
 
 data class UserNameApiResult (
 
+    /* Identifier of the user. */
     @Json(name = "id")
     val id: java.util.UUID,
 
+    /* Name of the user. Absent when the user is not found. */
     @Json(name = "name")
     val name: kotlin.String? = null
 

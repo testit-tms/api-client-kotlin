@@ -15,6 +15,7 @@
 
 package ru.testit.kotlin.client.models
 
+import ru.testit.kotlin.client.models.RelatedWorkItemChangeViewModel
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -22,14 +23,18 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param id 
+ * @param oldValue 
+ * @param newValue 
  */
 
 
-data class AutoTestCaseResult (
+data class RelatedWorkItemChangeViewModelArrayChangedFieldViewModel (
 
-    @Json(name = "id")
-    val id: java.util.UUID
+    @Json(name = "oldValue")
+    val oldValue: kotlin.collections.List<RelatedWorkItemChangeViewModel>? = null,
+
+    @Json(name = "newValue")
+    val newValue: kotlin.collections.List<RelatedWorkItemChangeViewModel>? = null
 
 ) {
 

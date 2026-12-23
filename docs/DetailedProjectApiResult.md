@@ -14,6 +14,8 @@
 | **globalId** | **kotlin.Long** | Global ID of the project |  |
 | **type** | [**ProjectType**](ProjectType.md) | Type of the project |  |
 | **workflowId** | [**java.util.UUID**](java.util.UUID.md) | ID of the workflow used in project |  |
+| **testStrategy** | [**TestStrategy**](TestStrategy.md) | Test strategy of the project |  |
+| **testCaseCoverageMode** | [**TestCaseCoverageMode**](TestCaseCoverageMode.md) | Coverage mode of test cases of the project |  |
 | **attributesScheme** | [**kotlin.collections.List&lt;CustomAttributeApiResult&gt;**](CustomAttributeApiResult.md) | Collection of the project attributes |  [optional] |
 | **testPlansAttributesScheme** | [**kotlin.collections.List&lt;CustomAttributeApiResult&gt;**](CustomAttributeApiResult.md) | Collection of the project test plans attributes |  [optional] |
 | **description** | **kotlin.String** | Description of the project |  [optional] |

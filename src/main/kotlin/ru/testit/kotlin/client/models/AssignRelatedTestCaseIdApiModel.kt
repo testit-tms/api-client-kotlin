@@ -22,13 +22,13 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param id Unique ID of the automated test case
+ * @param id Unique ID of the related test case
  */
 
 
-data class AssignAutoTestCaseIdApiModel (
+data class AssignRelatedTestCaseIdApiModel (
 
-    /* Unique ID of the automated test case */
+    /* Unique ID of the related test case */
     @Json(name = "id")
     val id: java.util.UUID
 

@@ -16,7 +16,7 @@
 | 5.6     | 0.8.0-TMS-5.6   |
 | 5.7     | 0.9.4-TMS-5.7   |
 | 5.8     | 0.10.0-TMS-5.8  |
-| Cloud   | 0.10.0 +        |
+| Cloud   | 0.10.1 +        |
 
 1. For current versions, see the releases tab. 
 2. Starting with 5.2, we have added a TMS postscript, which means that the utility is compatible with a specific enterprise version. 
@@ -27,7 +27,7 @@
 
 For current releases use [JitPack](https://jitpack.io/#testit-tms/api-client-kotlin).  
 Coordinates: `com.github.testit-tms.api-client-kotlin:testit-api-client-kotlin:<tag>`  
-(replace `<tag>`, e.g. `0.10.0` for Cloud or `0.10.0-TMS-5.8` for enterprise).
+(replace `<tag>`, e.g. `0.10.1` for Cloud or `0.10.0-TMS-5.8` for enterprise).
 
 #### Gradle (Kotlin DSL)
 
@@ -38,7 +38,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.testit-tms.api-client-kotlin:testit-api-client-kotlin:0.10.0")
+    implementation("com.github.testit-tms.api-client-kotlin:testit-api-client-kotlin:0.10.1")
 }
 ```
 
@@ -51,7 +51,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.testit-tms.api-client-kotlin:testit-api-client-kotlin:0.10.0'
+    implementation 'com.github.testit-tms.api-client-kotlin:testit-api-client-kotlin:0.10.1'
 }
 ```
 
@@ -69,7 +69,7 @@ dependencies {
   <dependency>
     <groupId>com.github.testit-tms.api-client-kotlin</groupId>
     <artifactId>testit-api-client-kotlin</artifactId>
-    <version>0.10.0</version>
+    <version>0.10.1</version>
   </dependency>
 </dependencies>
 ```
@@ -143,6 +143,7 @@ All URIs are relative to *http://localhost*
 | *AutoTestsApi* | [**linkAutoTestToWorkItem**](docs/AutoTestsApi.md#linkautotesttoworkitem) | **POST** /api/v2/autoTests/{id}/workItems | Link autotest with work items |
 | *AutoTestsApi* | [**updateAutoTest**](docs/AutoTestsApi.md#updateautotest) | **PUT** /api/v2/autoTests | Update autotest |
 | *AutoTestsApi* | [**updateMultiple**](docs/AutoTestsApi.md#updatemultiple) | **PUT** /api/v2/autoTests/bulk | Update multiple autotests |
+| *AutoTestsProjectApi* | [**apiV2ProjectsProjectIdAutoTestsImportPost**](docs/AutoTestsProjectApi.md#apiv2projectsprojectidautotestsimportpost) | **POST** /api/v2/projects/{projectId}/auto-tests/import | Schedules import of auto tests JUnit XML report. |
 | *BackgroundJobsApi* | [**apiV2BackgroundJobsCompletedDelete**](docs/BackgroundJobsApi.md#apiv2backgroundjobscompleteddelete) | **DELETE** /api/v2/backgroundJobs/completed | Delete all completed background jobs |
 | *BackgroundJobsApi* | [**apiV2BackgroundJobsGet**](docs/BackgroundJobsApi.md#apiv2backgroundjobsget) | **GET** /api/v2/backgroundJobs |  |
 | *BackgroundJobsApi* | [**apiV2BackgroundJobsIdCancelPost**](docs/BackgroundJobsApi.md#apiv2backgroundjobsidcancelpost) | **POST** /api/v2/backgroundJobs/{id}/cancel | Cancel current user background job |
@@ -274,8 +275,6 @@ All URIs are relative to *http://localhost*
 | *TagsApi* | [**apiV2TagsPut**](docs/TagsApi.md#apiv2tagsput) | **PUT** /api/v2/tags | Update tag |
 | *TagsApi* | [**apiV2TagsSearchGet**](docs/TagsApi.md#apiv2tagssearchget) | **GET** /api/v2/tags/search | Search tags |
 | *TagsApi* | [**apiV2TagsTestPlansTagsGet**](docs/TagsApi.md#apiv2tagstestplanstagsget) | **GET** /api/v2/tags/testPlansTags | Get all Tags that are used in TestPlans |
-| *TestPlansApi* | [**addTestPointsWithSections**](docs/TestPlansApi.md#addtestpointswithsections) | **POST** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections |
-| *TestPlansApi* | [**addWorkItemsWithSections**](docs/TestPlansApi.md#addworkitemswithsections) | **POST** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites |
 | *TestPlansApi* | [**apiV2TestPlansIdAnalyticsGet**](docs/TestPlansApi.md#apiv2testplansidanalyticsget) | **GET** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan |
 | *TestPlansApi* | [**apiV2TestPlansIdAutobalancePost**](docs/TestPlansApi.md#apiv2testplansidautobalancepost) | **POST** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users |
 | *TestPlansApi* | [**apiV2TestPlansIdConfigurationsGet**](docs/TestPlansApi.md#apiv2testplansidconfigurationsget) | **GET** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations |
@@ -285,7 +284,6 @@ All URIs are relative to *http://localhost*
 | *TestPlansApi* | [**apiV2TestPlansIdLinksGet**](docs/TestPlansApi.md#apiv2testplansidlinksget) | **GET** /api/v2/testPlans/{id}/links | Get Links of TestPlan |
 | *TestPlansApi* | [**apiV2TestPlansIdPatch**](docs/TestPlansApi.md#apiv2testplansidpatch) | **PATCH** /api/v2/testPlans/{id} | Patch test plan |
 | *TestPlansApi* | [**apiV2TestPlansIdSummariesGet**](docs/TestPlansApi.md#apiv2testplansidsummariesget) | **GET** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan |
-| *TestPlansApi* | [**apiV2TestPlansIdTestPointsLastResultsGet**](docs/TestPlansApi.md#apiv2testplansidtestpointslastresultsget) | **GET** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan |
 | *TestPlansApi* | [**apiV2TestPlansIdTestPointsResetPost**](docs/TestPlansApi.md#apiv2testplansidtestpointsresetpost) | **POST** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan |
 | *TestPlansApi* | [**apiV2TestPlansIdTestPointsTesterDelete**](docs/TestPlansApi.md#apiv2testplansidtestpointstesterdelete) | **DELETE** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points |
 | *TestPlansApi* | [**apiV2TestPlansIdTestPointsTesterUserIdPost**](docs/TestPlansApi.md#apiv2testplansidtestpointstesteruseridpost) | **POST** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points |
@@ -438,8 +436,8 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.ActionUpdate](docs/ActionUpdate.md)
  - [ru.testit.kotlin.client.models.ApiExternalServiceCategory](docs/ApiExternalServiceCategory.md)
  - [ru.testit.kotlin.client.models.AssignAttachmentApiModel](docs/AssignAttachmentApiModel.md)
- - [ru.testit.kotlin.client.models.AssignAutoTestCaseIdApiModel](docs/AssignAutoTestCaseIdApiModel.md)
  - [ru.testit.kotlin.client.models.AssignIterationApiModel](docs/AssignIterationApiModel.md)
+ - [ru.testit.kotlin.client.models.AssignRelatedTestCaseIdApiModel](docs/AssignRelatedTestCaseIdApiModel.md)
  - [ru.testit.kotlin.client.models.AttachmentApiResult](docs/AttachmentApiResult.md)
  - [ru.testit.kotlin.client.models.AttachmentChangeViewModel](docs/AttachmentChangeViewModel.md)
  - [ru.testit.kotlin.client.models.AttachmentChangeViewModelArrayChangedFieldViewModel](docs/AttachmentChangeViewModelArrayChangedFieldViewModel.md)
@@ -453,8 +451,8 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.AutoTestAverageDurationApiResult](docs/AutoTestAverageDurationApiResult.md)
  - [ru.testit.kotlin.client.models.AutoTestBulkDeleteApiModel](docs/AutoTestBulkDeleteApiModel.md)
  - [ru.testit.kotlin.client.models.AutoTestBulkDeleteApiResult](docs/AutoTestBulkDeleteApiResult.md)
- - [ru.testit.kotlin.client.models.AutoTestCaseApiModel](docs/AutoTestCaseApiModel.md)
- - [ru.testit.kotlin.client.models.AutoTestCaseResult](docs/AutoTestCaseResult.md)
+ - [ru.testit.kotlin.client.models.AutoTestCase](docs/AutoTestCase.md)
+ - [ru.testit.kotlin.client.models.AutoTestCaseModel](docs/AutoTestCaseModel.md)
  - [ru.testit.kotlin.client.models.AutoTestChangeViewModel](docs/AutoTestChangeViewModel.md)
  - [ru.testit.kotlin.client.models.AutoTestChangeViewModelArrayChangedFieldViewModel](docs/AutoTestChangeViewModelArrayChangedFieldViewModel.md)
  - [ru.testit.kotlin.client.models.AutoTestClassCountApiModel](docs/AutoTestClassCountApiModel.md)
@@ -464,6 +462,7 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.AutoTestFilterModel](docs/AutoTestFilterModel.md)
  - [ru.testit.kotlin.client.models.AutoTestFlakyBulkApiModel](docs/AutoTestFlakyBulkApiModel.md)
  - [ru.testit.kotlin.client.models.AutoTestIdModel](docs/AutoTestIdModel.md)
+ - [ru.testit.kotlin.client.models.AutoTestLayerModel](docs/AutoTestLayerModel.md)
  - [ru.testit.kotlin.client.models.AutoTestModel](docs/AutoTestModel.md)
  - [ru.testit.kotlin.client.models.AutoTestModelV2GetModel](docs/AutoTestModelV2GetModel.md)
  - [ru.testit.kotlin.client.models.AutoTestNamespaceApiResult](docs/AutoTestNamespaceApiResult.md)
@@ -503,6 +502,7 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.BackgroundJobType](docs/BackgroundJobType.md)
  - [ru.testit.kotlin.client.models.BooleanChangedFieldViewModel](docs/BooleanChangedFieldViewModel.md)
  - [ru.testit.kotlin.client.models.BooleanNullableChangedFieldViewModel](docs/BooleanNullableChangedFieldViewModel.md)
+ - [ru.testit.kotlin.client.models.CloneTestPlanApiModel](docs/CloneTestPlanApiModel.md)
  - [ru.testit.kotlin.client.models.CollectionFilter](docs/CollectionFilter.md)
  - [ru.testit.kotlin.client.models.CollectionOperator](docs/CollectionOperator.md)
  - [ru.testit.kotlin.client.models.CompositeFilter](docs/CompositeFilter.md)
@@ -549,7 +549,6 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.CreateTestStatusApiModel](docs/CreateTestStatusApiModel.md)
  - [ru.testit.kotlin.client.models.CreateWorkItemApiModel](docs/CreateWorkItemApiModel.md)
  - [ru.testit.kotlin.client.models.CreateWorkItemCommentApiModel](docs/CreateWorkItemCommentApiModel.md)
- - [ru.testit.kotlin.client.models.CreateWorkItemPreviewsApiModel](docs/CreateWorkItemPreviewsApiModel.md)
  - [ru.testit.kotlin.client.models.CreateWorkflowApiModel](docs/CreateWorkflowApiModel.md)
  - [ru.testit.kotlin.client.models.CustomAttributeApiResult](docs/CustomAttributeApiResult.md)
  - [ru.testit.kotlin.client.models.CustomAttributeChangeModel](docs/CustomAttributeChangeModel.md)
@@ -614,8 +613,6 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.Filter](docs/Filter.md)
  - [ru.testit.kotlin.client.models.FilterModel](docs/FilterModel.md)
  - [ru.testit.kotlin.client.models.FilterOperator](docs/FilterOperator.md)
- - [ru.testit.kotlin.client.models.GenerateWorkItemPreviewsApiModel](docs/GenerateWorkItemPreviewsApiModel.md)
- - [ru.testit.kotlin.client.models.GenerateWorkItemPreviewsApiResult](docs/GenerateWorkItemPreviewsApiResult.md)
  - [ru.testit.kotlin.client.models.GetAIServiceModelsApiModel](docs/GetAIServiceModelsApiModel.md)
  - [ru.testit.kotlin.client.models.GetExternalFormApiResult](docs/GetExternalFormApiResult.md)
  - [ru.testit.kotlin.client.models.GetExternalIssueSuggestionsApiModel](docs/GetExternalIssueSuggestionsApiModel.md)
@@ -681,8 +678,6 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.ParametersFilterApiModel](docs/ParametersFilterApiModel.md)
  - [ru.testit.kotlin.client.models.PeriodViewModel](docs/PeriodViewModel.md)
  - [ru.testit.kotlin.client.models.PeriodViewModelChangedFieldViewModel](docs/PeriodViewModelChangedFieldViewModel.md)
- - [ru.testit.kotlin.client.models.PreviewsIssueLinkApiModel](docs/PreviewsIssueLinkApiModel.md)
- - [ru.testit.kotlin.client.models.PreviewsIssueLinkApiResult](docs/PreviewsIssueLinkApiResult.md)
  - [ru.testit.kotlin.client.models.ProblemDetails](docs/ProblemDetails.md)
  - [ru.testit.kotlin.client.models.ProjectApiResult](docs/ProjectApiResult.md)
  - [ru.testit.kotlin.client.models.ProjectAttributesFilterModel](docs/ProjectAttributesFilterModel.md)
@@ -710,6 +705,10 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.ProjectType](docs/ProjectType.md)
  - [ru.testit.kotlin.client.models.ProjectTypeModel](docs/ProjectTypeModel.md)
  - [ru.testit.kotlin.client.models.ProjectsFilterModel](docs/ProjectsFilterModel.md)
+ - [ru.testit.kotlin.client.models.RelatedTestCaseApiModel](docs/RelatedTestCaseApiModel.md)
+ - [ru.testit.kotlin.client.models.RelatedTestCaseResult](docs/RelatedTestCaseResult.md)
+ - [ru.testit.kotlin.client.models.RelatedWorkItemChangeViewModel](docs/RelatedWorkItemChangeViewModel.md)
+ - [ru.testit.kotlin.client.models.RelatedWorkItemChangeViewModelArrayChangedFieldViewModel](docs/RelatedWorkItemChangeViewModelArrayChangedFieldViewModel.md)
  - [ru.testit.kotlin.client.models.ReplaceProjectExternalServiceApiModel](docs/ReplaceProjectExternalServiceApiModel.md)
  - [ru.testit.kotlin.client.models.RequestType](docs/RequestType.md)
  - [ru.testit.kotlin.client.models.RequestTypeApiModel](docs/RequestTypeApiModel.md)
@@ -757,6 +756,7 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.TagShortApiResult](docs/TagShortApiResult.md)
  - [ru.testit.kotlin.client.models.TagsExtractionApiModel](docs/TagsExtractionApiModel.md)
  - [ru.testit.kotlin.client.models.TagsFilterApiModel](docs/TagsFilterApiModel.md)
+ - [ru.testit.kotlin.client.models.TestCaseCoverageMode](docs/TestCaseCoverageMode.md)
  - [ru.testit.kotlin.client.models.TestPlanApiResult](docs/TestPlanApiResult.md)
  - [ru.testit.kotlin.client.models.TestPlanChangeModel](docs/TestPlanChangeModel.md)
  - [ru.testit.kotlin.client.models.TestPlanChangedFieldsViewModel](docs/TestPlanChangedFieldsViewModel.md)
@@ -815,7 +815,6 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.TestPointShortModel](docs/TestPointShortModel.md)
  - [ru.testit.kotlin.client.models.TestPointShortResponseModel](docs/TestPointShortResponseModel.md)
  - [ru.testit.kotlin.client.models.TestPointStatus](docs/TestPointStatus.md)
- - [ru.testit.kotlin.client.models.TestPointWithLastResultResponseModel](docs/TestPointWithLastResultResponseModel.md)
  - [ru.testit.kotlin.client.models.TestPointsExtractionModel](docs/TestPointsExtractionModel.md)
  - [ru.testit.kotlin.client.models.TestResultApiResult](docs/TestResultApiResult.md)
  - [ru.testit.kotlin.client.models.TestResultChangeViewModel](docs/TestResultChangeViewModel.md)
@@ -866,6 +865,7 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.TestStatusModel](docs/TestStatusModel.md)
  - [ru.testit.kotlin.client.models.TestStatusShortApiResult](docs/TestStatusShortApiResult.md)
  - [ru.testit.kotlin.client.models.TestStatusType](docs/TestStatusType.md)
+ - [ru.testit.kotlin.client.models.TestStrategy](docs/TestStrategy.md)
  - [ru.testit.kotlin.client.models.TestSuiteApiResult](docs/TestSuiteApiResult.md)
  - [ru.testit.kotlin.client.models.TestSuiteChangeViewModel](docs/TestSuiteChangeViewModel.md)
  - [ru.testit.kotlin.client.models.TestSuiteChangeViewModelChangedFieldViewModel](docs/TestSuiteChangeViewModelChangedFieldViewModel.md)
@@ -951,8 +951,6 @@ All URIs are relative to *http://localhost*
  - [ru.testit.kotlin.client.models.WorkItemParameterKeyApiModel](docs/WorkItemParameterKeyApiModel.md)
  - [ru.testit.kotlin.client.models.WorkItemParameterKeyApiResult](docs/WorkItemParameterKeyApiResult.md)
  - [ru.testit.kotlin.client.models.WorkItemParameterKeyModel](docs/WorkItemParameterKeyModel.md)
- - [ru.testit.kotlin.client.models.WorkItemPreviewApiModel](docs/WorkItemPreviewApiModel.md)
- - [ru.testit.kotlin.client.models.WorkItemPreviewStepApiModel](docs/WorkItemPreviewStepApiModel.md)
  - [ru.testit.kotlin.client.models.WorkItemPriority](docs/WorkItemPriority.md)
  - [ru.testit.kotlin.client.models.WorkItemPriorityApiModel](docs/WorkItemPriorityApiModel.md)
  - [ru.testit.kotlin.client.models.WorkItemPriorityModel](docs/WorkItemPriorityModel.md)

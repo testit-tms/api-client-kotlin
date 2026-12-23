@@ -23,22 +23,22 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
+ * @param key 
  * @param propertySize 
  * @param workItems 
- * @param key 
  */
 
 
 data class WorkItemGroupModel (
 
+    @Json(name = "key")
+    val key: kotlin.Any?,
+
     @Json(name = "size")
     val propertySize: kotlin.Int,
 
     @Json(name = "workItems")
-    val workItems: kotlin.collections.List<WorkItemShortModel>,
-
-    @Json(name = "key")
-    val key: kotlin.Any? = null
+    val workItems: kotlin.collections.List<WorkItemShortModel>
 
 ) {
 

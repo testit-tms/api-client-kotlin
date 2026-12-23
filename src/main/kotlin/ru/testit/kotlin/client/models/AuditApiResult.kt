@@ -22,20 +22,23 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param userId 
- * @param dateTime 
- * @param userName 
+ * @param userId Identifier of the user.
+ * @param dateTime Date and time of the audit entry.
+ * @param userName Name of the user. Absent when the user is not found.
  */
 
 
 data class AuditApiResult (
 
+    /* Identifier of the user. */
     @Json(name = "userId")
     val userId: java.util.UUID,
 
+    /* Date and time of the audit entry. */
     @Json(name = "dateTime")
     val dateTime: java.time.OffsetDateTime,
 
+    /* Name of the user. Absent when the user is not found. */
     @Json(name = "userName")
     val userName: kotlin.String? = null
 

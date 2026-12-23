@@ -42,6 +42,8 @@ import com.squareup.moshi.JsonClass
  * @param lockedDate 
  * @param lockedById 
  * @param tags 
+ * @param url 
+ * @param bindDefectsToExternalIssueEnabled Null does not change the setting, false disables the linking
  * @param startDate Used for analytics
  * @param endDate Used for analytics
  * @param description 
@@ -106,6 +108,13 @@ data class TestPlanWithTestSuiteTreeModel (
 
     @Json(name = "tags")
     val tags: kotlin.collections.List<TagModel>? = null,
+
+    @Json(name = "url")
+    val url: kotlin.String? = null,
+
+    /* Null does not change the setting, false disables the linking */
+    @Json(name = "bindDefectsToExternalIssueEnabled")
+    val bindDefectsToExternalIssueEnabled: kotlin.Boolean? = null,
 
     /* Used for analytics */
     @Json(name = "startDate")
