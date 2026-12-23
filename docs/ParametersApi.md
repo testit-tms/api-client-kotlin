@@ -126,7 +126,7 @@ Configure Identity.Application:
 
 <a id="apiV2ParametersGroupsGet"></a>
 # **apiV2ParametersGroupsGet**
-> kotlin.collections.List&lt;ParameterGroupApiResult&gt; apiV2ParametersGroupsGet(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue)
+> kotlin.collections.List&lt;ParameterGroupApiResult&gt; apiV2ParametersGroupsGet(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue)
 
 Get parameters as group
 
@@ -139,7 +139,7 @@ Get parameters as group
 //import ru.testit.kotlin.client.models.*
 
 val apiInstance = ParametersApi()
-val parameterKeyIds : kotlin.collections.Set<java.util.UUID> =  // kotlin.collections.Set<java.util.UUID> | 
+val workItemParameterIds : kotlin.collections.Set<java.util.UUID> =  // kotlin.collections.Set<java.util.UUID> | 
 val name : kotlin.String = name_example // kotlin.String | 
 val isDeleted : kotlin.Boolean = true // kotlin.Boolean | 
 val projectIds : kotlin.collections.List<java.util.UUID?> =  // kotlin.collections.List<java.util.UUID?> | 
@@ -149,7 +149,7 @@ val orderBy : kotlin.String = orderBy_example // kotlin.String | SQL-like  ORDER
 val searchField : kotlin.String = searchField_example // kotlin.String | Property name for searching
 val searchValue : kotlin.String = searchValue_example // kotlin.String | Value for searching
 try {
-    val result : kotlin.collections.List<ParameterGroupApiResult> = apiInstance.apiV2ParametersGroupsGet(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue)
+    val result : kotlin.collections.List<ParameterGroupApiResult> = apiInstance.apiV2ParametersGroupsGet(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ParametersApi#apiV2ParametersGroupsGet")
@@ -161,7 +161,7 @@ try {
 ```
 
 ### Parameters
-| **parameterKeyIds** | [**kotlin.collections.Set&lt;java.util.UUID&gt;**](java.util.UUID.md)|  | [optional] |
+| **workItemParameterIds** | [**kotlin.collections.Set&lt;java.util.UUID&gt;**](java.util.UUID.md)|  | [optional] |
 | **name** | **kotlin.String**|  | [optional] |
 | **isDeleted** | **kotlin.Boolean**|  | [optional] |
 | **projectIds** | [**kotlin.collections.List&lt;java.util.UUID?&gt;**](java.util.UUID.md)|  | [optional] |

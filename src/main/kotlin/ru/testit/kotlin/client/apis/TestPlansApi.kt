@@ -19,6 +19,7 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
+import ru.testit.kotlin.client.models.CloneTestPlanApiModel
 import ru.testit.kotlin.client.models.ConfigurationModel
 import ru.testit.kotlin.client.models.CreateTestPlanApiModel
 import ru.testit.kotlin.client.models.GetXlsxTestPointsByTestPlanApiModel
@@ -33,12 +34,10 @@ import ru.testit.kotlin.client.models.TestPlanSummaryModel
 import ru.testit.kotlin.client.models.TestPlanWithTestSuiteTreeModel
 import ru.testit.kotlin.client.models.TestPointAnalyticResult
 import ru.testit.kotlin.client.models.TestPointSelectModel
-import ru.testit.kotlin.client.models.TestPointWithLastResultResponseModel
 import ru.testit.kotlin.client.models.TestRunApiResult
 import ru.testit.kotlin.client.models.TestSuiteHierarchyApiResult
 import ru.testit.kotlin.client.models.UpdateTestPlanApiModel
 import ru.testit.kotlin.client.models.ValidationProblemDetails
-import ru.testit.kotlin.client.models.WorkItemSelectModel
 
 import com.squareup.moshi.Json
 
@@ -62,166 +61,6 @@ open class TestPlansApi(basePath: kotlin.String = defaultBasePath, client: Call.
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.baseUrlKey, "http://localhost")
         }
-    }
-
-    /**
-     * POST /api/v2/testPlans/{id}/test-points/withSections
-     * Add test-points to TestPlan with sections
-     * 
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param workItemSelectModel Filter object to retrieve work items for test-suite&#39;s project (optional)
-     * @return void
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    fun addTestPointsWithSections(id: kotlin.String, workItemSelectModel: WorkItemSelectModel? = null) : Unit {
-        @Suppress("DEPRECATION")
-        val localVarResponse = addTestPointsWithSectionsWithHttpInfo(id = id, workItemSelectModel = workItemSelectModel)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> Unit
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * POST /api/v2/testPlans/{id}/test-points/withSections
-     * Add test-points to TestPlan with sections
-     * 
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param workItemSelectModel Filter object to retrieve work items for test-suite&#39;s project (optional)
-     * @return ApiResponse<Unit?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Throws(IllegalStateException::class, IOException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    fun addTestPointsWithSectionsWithHttpInfo(id: kotlin.String, workItemSelectModel: WorkItemSelectModel?) : ApiResponse<Unit?> {
-        @Suppress("DEPRECATION")
-        val localVariableConfig = addTestPointsWithSectionsRequestConfig(id = id, workItemSelectModel = workItemSelectModel)
-
-        return request<WorkItemSelectModel, Unit>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation addTestPointsWithSections
-     *
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param workItemSelectModel Filter object to retrieve work items for test-suite&#39;s project (optional)
-     * @return RequestConfig
-     */
-    @Deprecated(message = "This operation is deprecated.")
-    fun addTestPointsWithSectionsRequestConfig(id: kotlin.String, workItemSelectModel: WorkItemSelectModel?) : RequestConfig<WorkItemSelectModel> {
-        val localVariableBody = workItemSelectModel
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Content-Type"] = "application/json"
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/api/v2/testPlans/{id}/test-points/withSections".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
-    }
-
-    /**
-     * POST /api/v2/testPlans/{id}/workItems/withSections
-     * Add WorkItems to TestPlan with Sections as TestSuites
-     *  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param javaUtilUUID  (optional)
-     * @return void
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    fun addWorkItemsWithSections(id: kotlin.String, javaUtilUUID: kotlin.collections.Set<java.util.UUID>? = null) : Unit {
-        @Suppress("DEPRECATION")
-        val localVarResponse = addWorkItemsWithSectionsWithHttpInfo(id = id, javaUtilUUID = javaUtilUUID)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> Unit
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * POST /api/v2/testPlans/{id}/workItems/withSections
-     * Add WorkItems to TestPlan with Sections as TestSuites
-     *  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param javaUtilUUID  (optional)
-     * @return ApiResponse<Unit?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Throws(IllegalStateException::class, IOException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    fun addWorkItemsWithSectionsWithHttpInfo(id: kotlin.String, javaUtilUUID: kotlin.collections.Set<java.util.UUID>?) : ApiResponse<Unit?> {
-        @Suppress("DEPRECATION")
-        val localVariableConfig = addWorkItemsWithSectionsRequestConfig(id = id, javaUtilUUID = javaUtilUUID)
-
-        return request<kotlin.collections.Set<java.util.UUID>, Unit>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation addWorkItemsWithSections
-     *
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param javaUtilUUID  (optional)
-     * @return RequestConfig
-     */
-    @Deprecated(message = "This operation is deprecated.")
-    fun addWorkItemsWithSectionsRequestConfig(id: kotlin.String, javaUtilUUID: kotlin.collections.Set<java.util.UUID>?) : RequestConfig<kotlin.collections.Set<java.util.UUID>> {
-        val localVariableBody = javaUtilUUID
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Content-Type"] = "application/json"
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/api/v2/testPlans/{id}/workItems/withSections".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
     }
 
     /**
@@ -977,122 +816,6 @@ open class TestPlansApi(basePath: kotlin.String = defaultBasePath, client: Call.
     }
 
     /**
-     * GET /api/v2/testPlans/{id}/testPoints/lastResults
-     * Get TestPoints with last result from TestPlan
-     *  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param testerId  (optional)
-     * @param skip Amount of items to be skipped (offset) (optional)
-     * @param take Amount of items to be taken (limit) (optional)
-     * @param orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-     * @param searchField Property name for searching (optional)
-     * @param searchValue Value for searching (optional)
-     * @return kotlin.collections.List<TestPointWithLastResultResponseModel>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    fun apiV2TestPlansIdTestPointsLastResultsGet(id: kotlin.String, testerId: java.util.UUID? = null, skip: kotlin.Int? = null, take: kotlin.Int? = null, orderBy: kotlin.String? = null, searchField: kotlin.String? = null, searchValue: kotlin.String? = null) : kotlin.collections.List<TestPointWithLastResultResponseModel> {
-        @Suppress("DEPRECATION")
-        val localVarResponse = apiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(id = id, testerId = testerId, skip = skip, take = take, orderBy = orderBy, searchField = searchField, searchValue = searchValue)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.List<TestPointWithLastResultResponseModel>
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * GET /api/v2/testPlans/{id}/testPoints/lastResults
-     * Get TestPoints with last result from TestPlan
-     *  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param testerId  (optional)
-     * @param skip Amount of items to be skipped (offset) (optional)
-     * @param take Amount of items to be taken (limit) (optional)
-     * @param orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-     * @param searchField Property name for searching (optional)
-     * @param searchValue Value for searching (optional)
-     * @return ApiResponse<kotlin.collections.List<TestPointWithLastResultResponseModel>?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    fun apiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(id: kotlin.String, testerId: java.util.UUID?, skip: kotlin.Int?, take: kotlin.Int?, orderBy: kotlin.String?, searchField: kotlin.String?, searchValue: kotlin.String?) : ApiResponse<kotlin.collections.List<TestPointWithLastResultResponseModel>?> {
-        @Suppress("DEPRECATION")
-        val localVariableConfig = apiV2TestPlansIdTestPointsLastResultsGetRequestConfig(id = id, testerId = testerId, skip = skip, take = take, orderBy = orderBy, searchField = searchField, searchValue = searchValue)
-
-        return request<Unit, kotlin.collections.List<TestPointWithLastResultResponseModel>>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation apiV2TestPlansIdTestPointsLastResultsGet
-     *
-     * @param id Test plan internal (guid format) or global (int format) identifier
-     * @param testerId  (optional)
-     * @param skip Amount of items to be skipped (offset) (optional)
-     * @param take Amount of items to be taken (limit) (optional)
-     * @param orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-     * @param searchField Property name for searching (optional)
-     * @param searchValue Value for searching (optional)
-     * @return RequestConfig
-     */
-    @Deprecated(message = "This operation is deprecated.")
-    fun apiV2TestPlansIdTestPointsLastResultsGetRequestConfig(id: kotlin.String, testerId: java.util.UUID?, skip: kotlin.Int?, take: kotlin.Int?, orderBy: kotlin.String?, searchField: kotlin.String?, searchValue: kotlin.String?) : RequestConfig<Unit> {
-        val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
-            .apply {
-                if (testerId != null) {
-                    put("testerId", listOf(testerId.toString()))
-                }
-                if (skip != null) {
-                    put("Skip", listOf(skip.toString()))
-                }
-                if (take != null) {
-                    put("Take", listOf(take.toString()))
-                }
-                if (orderBy != null) {
-                    put("OrderBy", listOf(orderBy.toString()))
-                }
-                if (searchField != null) {
-                    put("SearchField", listOf(searchField.toString()))
-                }
-                if (searchValue != null) {
-                    put("SearchValue", listOf(searchValue.toString()))
-                }
-            }
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.GET,
-            path = "/api/v2/testPlans/{id}/testPoints/lastResults".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
-    }
-
-    /**
      * POST /api/v2/testPlans/{id}/testPoints/reset
      * Reset TestPoints status of TestPlan
      *  Use case  User sets test plan identifier  User sets test points identifiers  User runs method execution  System reset test points statuses of test plan
@@ -1789,8 +1512,9 @@ open class TestPlansApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * POST /api/v2/testPlans/{id}/clone
      * Clone TestPlan
-     *  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+     *  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
      * @param id Test plan internal (guid format) or global (int format) identifier
+     * @param cloneTestPlanApiModel Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
      * @return TestPlanModel
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -1800,8 +1524,8 @@ open class TestPlansApi(basePath: kotlin.String = defaultBasePath, client: Call.
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun clone(id: kotlin.String) : TestPlanModel {
-        val localVarResponse = cloneWithHttpInfo(id = id)
+    fun clone(id: kotlin.String, cloneTestPlanApiModel: CloneTestPlanApiModel? = null) : TestPlanModel {
+        val localVarResponse = cloneWithHttpInfo(id = id, cloneTestPlanApiModel = cloneTestPlanApiModel)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TestPlanModel
@@ -1821,18 +1545,19 @@ open class TestPlansApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * POST /api/v2/testPlans/{id}/clone
      * Clone TestPlan
-     *  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+     *  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
      * @param id Test plan internal (guid format) or global (int format) identifier
+     * @param cloneTestPlanApiModel Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
      * @return ApiResponse<TestPlanModel?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun cloneWithHttpInfo(id: kotlin.String) : ApiResponse<TestPlanModel?> {
-        val localVariableConfig = cloneRequestConfig(id = id)
+    fun cloneWithHttpInfo(id: kotlin.String, cloneTestPlanApiModel: CloneTestPlanApiModel?) : ApiResponse<TestPlanModel?> {
+        val localVariableConfig = cloneRequestConfig(id = id, cloneTestPlanApiModel = cloneTestPlanApiModel)
 
-        return request<Unit, TestPlanModel>(
+        return request<CloneTestPlanApiModel, TestPlanModel>(
             localVariableConfig
         )
     }
@@ -1841,12 +1566,14 @@ open class TestPlansApi(basePath: kotlin.String = defaultBasePath, client: Call.
      * To obtain the request config of the operation clone
      *
      * @param id Test plan internal (guid format) or global (int format) identifier
+     * @param cloneTestPlanApiModel Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
      * @return RequestConfig
      */
-    fun cloneRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun cloneRequestConfig(id: kotlin.String, cloneTestPlanApiModel: CloneTestPlanApiModel?) : RequestConfig<CloneTestPlanApiModel> {
+        val localVariableBody = cloneTestPlanApiModel
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

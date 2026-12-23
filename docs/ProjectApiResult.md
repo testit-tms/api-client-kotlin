@@ -14,6 +14,8 @@
 | **globalId** | **kotlin.Long** | Global ID of the project |  |
 | **type** | [**ProjectType**](ProjectType.md) | Type of the project |  |
 | **workflowId** | [**java.util.UUID**](java.util.UUID.md) | ID of the workflow used in project |  |
+| **testStrategy** | [**TestStrategy**](TestStrategy.md) | Test strategy of the project |  |
+| **testCaseCoverageMode** | [**TestCaseCoverageMode**](TestCaseCoverageMode.md) | Coverage mode of test cases of the project |  |
 | **description** | **kotlin.String** | Description of the project |  [optional] |
 | **testCasesCount** | **kotlin.Long** | Number of test cases in the project |  [optional] |
 | **sharedStepsCount** | **kotlin.Long** | Number of shared steps in the project |  [optional] |

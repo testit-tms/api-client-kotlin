@@ -4,8 +4,6 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**addTestPointsWithSections**](TestPlansApi.md#addTestPointsWithSections) | **POST** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections |
-| [**addWorkItemsWithSections**](TestPlansApi.md#addWorkItemsWithSections) | **POST** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites |
 | [**apiV2TestPlansIdAnalyticsGet**](TestPlansApi.md#apiV2TestPlansIdAnalyticsGet) | **GET** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan |
 | [**apiV2TestPlansIdAutobalancePost**](TestPlansApi.md#apiV2TestPlansIdAutobalancePost) | **POST** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users |
 | [**apiV2TestPlansIdConfigurationsGet**](TestPlansApi.md#apiV2TestPlansIdConfigurationsGet) | **GET** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations |
@@ -15,7 +13,6 @@ All URIs are relative to *http://localhost*
 | [**apiV2TestPlansIdLinksGet**](TestPlansApi.md#apiV2TestPlansIdLinksGet) | **GET** /api/v2/testPlans/{id}/links | Get Links of TestPlan |
 | [**apiV2TestPlansIdPatch**](TestPlansApi.md#apiV2TestPlansIdPatch) | **PATCH** /api/v2/testPlans/{id} | Patch test plan |
 | [**apiV2TestPlansIdSummariesGet**](TestPlansApi.md#apiV2TestPlansIdSummariesGet) | **GET** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan |
-| [**apiV2TestPlansIdTestPointsLastResultsGet**](TestPlansApi.md#apiV2TestPlansIdTestPointsLastResultsGet) | **GET** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan |
 | [**apiV2TestPlansIdTestPointsResetPost**](TestPlansApi.md#apiV2TestPlansIdTestPointsResetPost) | **POST** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan |
 | [**apiV2TestPlansIdTestPointsTesterDelete**](TestPlansApi.md#apiV2TestPlansIdTestPointsTesterDelete) | **DELETE** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points |
 | [**apiV2TestPlansIdTestPointsTesterUserIdPost**](TestPlansApi.md#apiV2TestPlansIdTestPointsTesterUserIdPost) | **POST** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points |
@@ -36,110 +33,6 @@ All URIs are relative to *http://localhost*
 | [**start**](TestPlansApi.md#start) | **POST** /api/v2/testPlans/{id}/start | Start TestPlan |
 | [**updateTestPlan**](TestPlansApi.md#updateTestPlan) | **PUT** /api/v2/testPlans | Update TestPlan |
 
-
-<a id="addTestPointsWithSections"></a>
-# **addTestPointsWithSections**
-> addTestPointsWithSections(id, workItemSelectModel)
-
-Add test-points to TestPlan with sections
-
-### Example
-```kotlin
-// Import classes:
-//import ru.testit.kotlin.client.infrastructure.*
-//import ru.testit.kotlin.client.models.*
-
-val apiInstance = TestPlansApi()
-val id : kotlin.String = 3fa85f64-5717-4562-b3fc-2c963f66afa6 // kotlin.String | Test plan internal (guid format) or global (int format) identifier
-val workItemSelectModel : WorkItemSelectModel =  // WorkItemSelectModel | Filter object to retrieve work items for test-suite's project
-try {
-    apiInstance.addTestPointsWithSections(id, workItemSelectModel)
-} catch (e: ClientException) {
-    println("4xx response calling TestPlansApi#addTestPointsWithSections")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TestPlansApi#addTestPointsWithSections")
-    e.printStackTrace()
-}
-```
-
-### Parameters
-| **id** | **kotlin.String**| Test plan internal (guid format) or global (int format) identifier | |
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **workItemSelectModel** | [**WorkItemSelectModel**](WorkItemSelectModel.md)| Filter object to retrieve work items for test-suite&#39;s project | [optional] |
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-
-Configure PrivateToken:
-    ApiClient.apiKey["Authorization"] = ""
-    ApiClient.apiKeyPrefix["Authorization"] = ""
-Configure Identity.Application:
-    ApiClient.apiKey["backoffice"] = ""
-    ApiClient.apiKeyPrefix["backoffice"] = ""
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-<a id="addWorkItemsWithSections"></a>
-# **addWorkItemsWithSections**
-> addWorkItemsWithSections(id, javaUtilUUID)
-
-Add WorkItems to TestPlan with Sections as TestSuites
-
- Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-
-### Example
-```kotlin
-// Import classes:
-//import ru.testit.kotlin.client.infrastructure.*
-//import ru.testit.kotlin.client.models.*
-
-val apiInstance = TestPlansApi()
-val id : kotlin.String = 3fa85f64-5717-4562-b3fc-2c963f66afa6 // kotlin.String | Test plan internal (guid format) or global (int format) identifier
-val javaUtilUUID : kotlin.collections.Set<java.util.UUID> =  // kotlin.collections.Set<java.util.UUID> | 
-try {
-    apiInstance.addWorkItemsWithSections(id, javaUtilUUID)
-} catch (e: ClientException) {
-    println("4xx response calling TestPlansApi#addWorkItemsWithSections")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TestPlansApi#addWorkItemsWithSections")
-    e.printStackTrace()
-}
-```
-
-### Parameters
-| **id** | **kotlin.String**| Test plan internal (guid format) or global (int format) identifier | |
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **javaUtilUUID** | [**kotlin.collections.Set&lt;java.util.UUID&gt;**](java.util.UUID.md)|  | [optional] |
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-
-Configure PrivateToken:
-    ApiClient.apiKey["Authorization"] = ""
-    ApiClient.apiKeyPrefix["Authorization"] = ""
-Configure Identity.Application:
-    ApiClient.apiKey["backoffice"] = ""
-    ApiClient.apiKeyPrefix["backoffice"] = ""
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
 
 <a id="apiV2TestPlansIdAnalyticsGet"></a>
 # **apiV2TestPlansIdAnalyticsGet**
@@ -636,70 +529,6 @@ Configure Identity.Application:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
-<a id="apiV2TestPlansIdTestPointsLastResultsGet"></a>
-# **apiV2TestPlansIdTestPointsLastResultsGet**
-> kotlin.collections.List&lt;TestPointWithLastResultResponseModel&gt; apiV2TestPlansIdTestPointsLastResultsGet(id, testerId, skip, take, orderBy, searchField, searchValue)
-
-Get TestPoints with last result from TestPlan
-
- Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-
-### Example
-```kotlin
-// Import classes:
-//import ru.testit.kotlin.client.infrastructure.*
-//import ru.testit.kotlin.client.models.*
-
-val apiInstance = TestPlansApi()
-val id : kotlin.String = 3fa85f64-5717-4562-b3fc-2c963f66afa6 // kotlin.String | Test plan internal (guid format) or global (int format) identifier
-val testerId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
-val skip : kotlin.Int = 56 // kotlin.Int | Amount of items to be skipped (offset)
-val take : kotlin.Int = 56 // kotlin.Int | Amount of items to be taken (limit)
-val orderBy : kotlin.String = orderBy_example // kotlin.String | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
-val searchField : kotlin.String = searchField_example // kotlin.String | Property name for searching
-val searchValue : kotlin.String = searchValue_example // kotlin.String | Value for searching
-try {
-    val result : kotlin.collections.List<TestPointWithLastResultResponseModel> = apiInstance.apiV2TestPlansIdTestPointsLastResultsGet(id, testerId, skip, take, orderBy, searchField, searchValue)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling TestPlansApi#apiV2TestPlansIdTestPointsLastResultsGet")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TestPlansApi#apiV2TestPlansIdTestPointsLastResultsGet")
-    e.printStackTrace()
-}
-```
-
-### Parameters
-| **id** | **kotlin.String**| Test plan internal (guid format) or global (int format) identifier | |
-| **testerId** | **java.util.UUID**|  | [optional] |
-| **skip** | **kotlin.Int**| Amount of items to be skipped (offset) | [optional] |
-| **take** | **kotlin.Int**| Amount of items to be taken (limit) | [optional] |
-| **orderBy** | **kotlin.String**| SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) | [optional] |
-| **searchField** | **kotlin.String**| Property name for searching | [optional] |
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **searchValue** | **kotlin.String**| Value for searching | [optional] |
-
-### Return type
-
-[**kotlin.collections.List&lt;TestPointWithLastResultResponseModel&gt;**](TestPointWithLastResultResponseModel.md)
-
-### Authorization
-
-
-Configure PrivateToken:
-    ApiClient.apiKey["Authorization"] = ""
-    ApiClient.apiKeyPrefix["Authorization"] = ""
-Configure Identity.Application:
-    ApiClient.apiKey["backoffice"] = ""
-    ApiClient.apiKeyPrefix["backoffice"] = ""
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
 <a id="apiV2TestPlansIdTestPointsResetPost"></a>
 # **apiV2TestPlansIdTestPointsResetPost**
 > apiV2TestPlansIdTestPointsResetPost(id, javaUtilUUID)
@@ -1149,11 +978,11 @@ Configure Identity.Application:
 
 <a id="clone"></a>
 # **clone**
-> TestPlanModel clone(id)
+> TestPlanModel clone(id, cloneTestPlanApiModel)
 
 Clone TestPlan
 
- Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+ Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
 
 ### Example
 ```kotlin
@@ -1163,8 +992,9 @@ Clone TestPlan
 
 val apiInstance = TestPlansApi()
 val id : kotlin.String = 3fa85f64-5717-4562-b3fc-2c963f66afa6 // kotlin.String | Test plan internal (guid format) or global (int format) identifier
+val cloneTestPlanApiModel : CloneTestPlanApiModel =  // CloneTestPlanApiModel | Clone options. An empty body keeps the previous behavior — testers of the copy are reset
 try {
-    val result : TestPlanModel = apiInstance.clone(id)
+    val result : TestPlanModel = apiInstance.clone(id, cloneTestPlanApiModel)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TestPlansApi#clone")
@@ -1176,9 +1006,10 @@ try {
 ```
 
 ### Parameters
+| **id** | **kotlin.String**| Test plan internal (guid format) or global (int format) identifier | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **kotlin.String**| Test plan internal (guid format) or global (int format) identifier | |
+| **cloneTestPlanApiModel** | [**CloneTestPlanApiModel**](CloneTestPlanApiModel.md)| Clone options. An empty body keeps the previous behavior — testers of the copy are reset | [optional] |
 
 ### Return type
 
@@ -1196,7 +1027,7 @@ Configure Identity.Application:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a id="complete"></a>

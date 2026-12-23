@@ -22,15 +22,21 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
+ * @param oldValue 
+ * @param newValue 
  * @param type 
  * @param oldAttributeName 
  * @param newAttributeName 
- * @param oldValue 
- * @param newValue 
  */
 
 
 data class CustomAttributeChangeModel (
+
+    @Json(name = "oldValue")
+    val oldValue: kotlin.Any?,
+
+    @Json(name = "newValue")
+    val newValue: kotlin.Any?,
 
     @Json(name = "type")
     val type: kotlin.String? = null,
@@ -39,13 +45,7 @@ data class CustomAttributeChangeModel (
     val oldAttributeName: kotlin.String? = null,
 
     @Json(name = "newAttributeName")
-    val newAttributeName: kotlin.String? = null,
-
-    @Json(name = "oldValue")
-    val oldValue: kotlin.Any? = null,
-
-    @Json(name = "newValue")
-    val newValue: kotlin.Any? = null
+    val newAttributeName: kotlin.String? = null
 
 ) {
 

@@ -15,8 +15,6 @@
 
 package ru.testit.kotlin.client.models
 
-import ru.testit.kotlin.client.models.PreviewsIssueLinkApiResult
-import ru.testit.kotlin.client.models.WorkItemPreviewApiModel
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -24,18 +22,15 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param previews 
- * @param link 
+ * @param globalId Global ID of the auto test case
  */
 
 
-data class GenerateWorkItemPreviewsApiResult (
+data class AutoTestCaseModel (
 
-    @Json(name = "previews")
-    val previews: kotlin.collections.List<WorkItemPreviewApiModel>,
-
-    @Json(name = "link")
-    val link: PreviewsIssueLinkApiResult? = null
+    /* Global ID of the auto test case */
+    @Json(name = "globalId")
+    val globalId: kotlin.Long
 
 ) {
 

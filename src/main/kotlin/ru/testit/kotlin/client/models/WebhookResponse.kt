@@ -22,34 +22,34 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
+ * @param uri 
  * @param statusCode 
+ * @param requestBody 
  * @param requestMeta 
  * @param responseBody 
  * @param responseMeta 
- * @param uri 
- * @param requestBody 
  */
 
 
 data class WebhookResponse (
 
+    @Json(name = "uri")
+    val uri: kotlin.String?,
+
     @Json(name = "statusCode")
     val statusCode: kotlin.Int,
 
+    @Json(name = "requestBody")
+    val requestBody: kotlin.String?,
+
     @Json(name = "requestMeta")
-    val requestMeta: kotlin.String,
+    val requestMeta: kotlin.String?,
 
     @Json(name = "responseBody")
-    val responseBody: kotlin.String,
+    val responseBody: kotlin.String?,
 
     @Json(name = "responseMeta")
-    val responseMeta: kotlin.String,
-
-    @Json(name = "uri")
-    val uri: kotlin.String? = null,
-
-    @Json(name = "requestBody")
-    val requestBody: kotlin.String? = null
+    val responseMeta: kotlin.String?
 
 ) {
 

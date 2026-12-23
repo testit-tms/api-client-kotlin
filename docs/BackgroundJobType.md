@@ -44,5 +44,11 @@
 
     * `ImportAutoTestsReport` (value: `"ImportAutoTestsReport"`)
 
+    * `AnalyzeAutoTestLayers` (value: `"AnalyzeAutoTestLayers"`)
+
+    * `ActualizeWorkItemIterations` (value: `"ActualizeWorkItemIterations"`)
+
+    * `ActualizeWorkItemParameters` (value: `"ActualizeWorkItemParameters"`)
+
 
 

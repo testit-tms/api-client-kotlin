@@ -1,11 +1,10 @@
 
-# PreviewsIssueLinkApiModel
+# AutoTestCaseModel
 
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
-| **title** | **kotlin.String** |  |  |
-| **url** | **kotlin.String** |  |  |
+| **globalId** | **kotlin.Long** | Global ID of the auto test case |  |
 
 
 

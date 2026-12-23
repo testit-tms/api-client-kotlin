@@ -13,6 +13,7 @@
 | **tags** | **kotlin.collections.List&lt;kotlin.String&gt;** |  |  |
 | **attributes** | [**kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**](kotlin.Any.md) |  |  |
 | **isAutomated** | **kotlin.Boolean** |  |  |
+| **type** | [**WorkItemEntityTypeApiModel**](WorkItemEntityTypeApiModel.md) |  |  |
 | **name** | **kotlin.String** |  |  |
 | **priority** | [**WorkItemPriority**](WorkItemPriority.md) |  |  |
 | **section** | [**TestPlanTestPointsSectionSearchApiResult**](TestPlanTestPointsSectionSearchApiResult.md) |  |  |

@@ -22,6 +22,7 @@ import ru.testit.kotlin.client.models.GuidChangedFieldViewModel
 import ru.testit.kotlin.client.models.GuidNullableChangedFieldViewModel
 import ru.testit.kotlin.client.models.Int32ChangedFieldViewModel
 import ru.testit.kotlin.client.models.Int64ChangedFieldViewModel
+import ru.testit.kotlin.client.models.RelatedWorkItemChangeViewModelArrayChangedFieldViewModel
 import ru.testit.kotlin.client.models.StringArrayChangedFieldViewModel
 import ru.testit.kotlin.client.models.StringChangedFieldViewModel
 import ru.testit.kotlin.client.models.StringChangedFieldWithDiffsViewModel
@@ -56,6 +57,7 @@ import com.squareup.moshi.JsonClass
  * @param parentId 
  * @param name 
  * @param description 
+ * @param relatedWorkItems 
  */
 
 
@@ -122,7 +124,10 @@ data class WorkItemChangedFieldsViewModel (
     val name: StringChangedFieldWithDiffsViewModel? = null,
 
     @Json(name = "description")
-    val description: StringChangedFieldWithDiffsViewModel? = null
+    val description: StringChangedFieldWithDiffsViewModel? = null,
+
+    @Json(name = "relatedWorkItems")
+    val relatedWorkItems: RelatedWorkItemChangeViewModelArrayChangedFieldViewModel? = null
 
 ) {
 

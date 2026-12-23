@@ -44,7 +44,7 @@ import com.squareup.moshi.JsonClass
  * @param priority Work Item priority level
  * @param sourceType Work Item priority level
  * @param isDeleted Flag determining whether Work Item is deleted
- * @param iterations Set of iterations related to Work Item
+ * @param iterations Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.
  * @param links Set of links related to Work Item
  * @param medianDuration Work Item median duration
  * @param attributes Work Item attributes
@@ -122,8 +122,9 @@ data class WorkItemShortApiResult (
     @Json(name = "isDeleted")
     val isDeleted: kotlin.Boolean,
 
-    /* Set of iterations related to Work Item */
+    /* Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations. */
     @Json(name = "iterations")
+    @Deprecated(message = "This property is deprecated.")
     val iterations: kotlin.collections.List<IterationApiResult>,
 
     /* Set of links related to Work Item */

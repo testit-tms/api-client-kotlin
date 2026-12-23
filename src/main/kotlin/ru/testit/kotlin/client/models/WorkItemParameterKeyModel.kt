@@ -23,13 +23,18 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param id 
+ * @param isDeleted Indicates that the parameter is deleted
  */
 
 
 data class WorkItemParameterKeyModel (
 
     @Json(name = "id")
-    val id: java.util.UUID
+    val id: java.util.UUID,
+
+    /* Indicates that the parameter is deleted */
+    @Json(name = "isDeleted")
+    val isDeleted: kotlin.Boolean
 
 ) {
 

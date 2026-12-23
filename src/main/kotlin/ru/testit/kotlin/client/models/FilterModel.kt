@@ -26,13 +26,13 @@ import com.squareup.moshi.JsonClass
  * @param createdDate 
  * @param createdById 
  * @param projectId 
+ * @param fieldsToShow 
  * @param name 
  * @param id Unique ID of the entity
  * @param isDeleted Indicates if the entity is deleted
  * @param modifiedDate 
  * @param modifiedById 
  * @param `data` 
- * @param fieldsToShow 
  */
 
 
@@ -46,6 +46,9 @@ data class FilterModel (
 
     @Json(name = "projectId")
     val projectId: java.util.UUID,
+
+    @Json(name = "fieldsToShow")
+    val fieldsToShow: kotlin.Any?,
 
     @Json(name = "name")
     val name: kotlin.String,
@@ -65,10 +68,7 @@ data class FilterModel (
     val modifiedById: java.util.UUID? = null,
 
     @Json(name = "data")
-    val `data`: WorkItemSearchQueryModel? = null,
-
-    @Json(name = "fieldsToShow")
-    val fieldsToShow: kotlin.Any? = null
+    val `data`: WorkItemSearchQueryModel? = null
 
 ) {
 

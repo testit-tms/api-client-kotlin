@@ -1,11 +1,10 @@
 
-# PreviewsIssueLinkApiResult
+# RelatedTestCaseResult
 
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
-| **title** | **kotlin.String** |  |  |
-| **url** | **kotlin.String** |  |  |
+| **id** | [**java.util.UUID**](java.util.UUID.md) |  |  |
 
 
 

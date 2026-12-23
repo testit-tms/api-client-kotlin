@@ -1,5 +1,5 @@
 packageName: "ru.testit.kotlin.client"
-artifactVersion: 0.10.0
+artifactVersion: 0.10.1
 artifactId: "testit-api-client"
 artifactUrl: "https://github.com/testit-tms/api-client-java"
 

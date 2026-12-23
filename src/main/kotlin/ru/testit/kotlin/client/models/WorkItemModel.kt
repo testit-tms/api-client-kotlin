@@ -20,6 +20,7 @@ import ru.testit.kotlin.client.models.AutoTestModel
 import ru.testit.kotlin.client.models.ExternalIssueModel
 import ru.testit.kotlin.client.models.IterationModel
 import ru.testit.kotlin.client.models.LinkModel
+import ru.testit.kotlin.client.models.RelatedTestCaseResult
 import ru.testit.kotlin.client.models.StepModel
 import ru.testit.kotlin.client.models.TagModel
 import ru.testit.kotlin.client.models.WorkItemParameterKeyModel
@@ -60,12 +61,16 @@ import com.squareup.moshi.JsonClass
  * @param links 
  * @param name 
  * @param autoTests 
+ * @param relatedWorkItems 
  * @param attachments 
  * @param sectionPreconditionSteps 
  * @param sectionPostconditionSteps 
  * @param iterations 
  * @param modifiedDate 
  * @param modifiedById 
+ * @param externalId 
+ * @param namespace 
+ * @param mustBeApproved 
  * @param description 
  */
 
@@ -153,6 +158,9 @@ data class WorkItemModel (
     @Json(name = "autoTests")
     val autoTests: kotlin.collections.List<AutoTestModel>? = null,
 
+    @Json(name = "relatedWorkItems")
+    val relatedWorkItems: kotlin.collections.List<RelatedTestCaseResult>? = null,
+
     @Json(name = "attachments")
     val attachments: kotlin.collections.List<AttachmentModel>? = null,
 
@@ -170,6 +178,15 @@ data class WorkItemModel (
 
     @Json(name = "modifiedById")
     val modifiedById: java.util.UUID? = null,
+
+    @Json(name = "externalId")
+    val externalId: kotlin.String? = null,
+
+    @Json(name = "namespace")
+    val namespace: kotlin.String? = null,
+
+    @Json(name = "mustBeApproved")
+    val mustBeApproved: kotlin.Boolean? = null,
 
     @Json(name = "description")
     val description: kotlin.String? = null

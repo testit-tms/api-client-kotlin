@@ -15,30 +15,28 @@
 
 package ru.testit.kotlin.client.models
 
-import ru.testit.kotlin.client.models.WorkItemPreviewStepApiModel
+import ru.testit.kotlin.client.models.LayerSource
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
+ * Model of auto test layer for use in responses.
  *
- * @param name 
- * @param description 
- * @param steps 
+ * @param name Name of the test pyramid layer.
+ * @param source Source of the test pyramid layer.
  */
 
 
-data class WorkItemPreviewApiModel (
+data class AutoTestLayerModel (
 
+    /* Name of the test pyramid layer. */
     @Json(name = "name")
     val name: kotlin.String,
 
-    @Json(name = "description")
-    val description: kotlin.String,
-
-    @Json(name = "steps")
-    val steps: kotlin.collections.List<WorkItemPreviewStepApiModel>
+    /* Source of the test pyramid layer. */
+    @Json(name = "source")
+    val source: LayerSource
 
 ) {
 

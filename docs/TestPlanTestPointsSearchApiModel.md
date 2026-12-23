@@ -27,6 +27,7 @@
 | **workItemCreatedByIds** | [**kotlin.collections.List&lt;java.util.UUID&gt;**](java.util.UUID.md) | Specifies a work item creator IDs to search for |  [optional] |
 | **workItemModifiedDate** | [**DateTimeRangeSelectorModel**](DateTimeRangeSelectorModel.md) | Specifies a work item range of last modification date to search for |  [optional] |
 | **workItemModifiedByIds** | [**kotlin.collections.List&lt;java.util.UUID&gt;**](java.util.UUID.md) | Specifies a work item last editor IDs to search for |  [optional] |
+| **inquiryFilter** | [**IFilter**](IFilter.md) | Specifies inquiry filter over result. |  [optional] |
 
 
 

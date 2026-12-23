@@ -16,6 +16,8 @@
 | **testResults** | [**TestResultChangeViewModelChangedFieldViewModel**](TestResultChangeViewModelChangedFieldViewModel.md) |  |  [optional] |
 | **locking** | [**BooleanChangedFieldViewModel**](BooleanChangedFieldViewModel.md) |  |  [optional] |
 | **hasAutomaticDurationTimer** | [**BooleanNullableChangedFieldViewModel**](BooleanNullableChangedFieldViewModel.md) |  |  [optional] |
+| **url** | [**StringChangedFieldViewModel**](StringChangedFieldViewModel.md) |  |  [optional] |
+| **bindDefectsToExternalIssueEnabled** | [**BooleanNullableChangedFieldViewModel**](BooleanNullableChangedFieldViewModel.md) |  |  [optional] |
 | **attributes** | [**kotlin.collections.Map&lt;kotlin.String, CustomAttributeChangeModel&gt;**](CustomAttributeChangeModel.md) |  |  [optional] |
 
 

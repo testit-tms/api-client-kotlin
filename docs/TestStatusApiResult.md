@@ -4,12 +4,12 @@
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
-| **id** | [**java.util.UUID**](java.util.UUID.md) |  |  |
-| **name** | **kotlin.String** |  |  |
-| **type** | [**TestStatusApiType**](TestStatusApiType.md) | Collection of possible status types |  |
-| **isSystem** | **kotlin.Boolean** |  |  |
-| **code** | **kotlin.String** |  |  |
-| **description** | **kotlin.String** |  |  [optional] |
+| **id** | [**java.util.UUID**](java.util.UUID.md) | Identifier of the test status. |  |
+| **name** | **kotlin.String** | Name of the test status. |  |
+| **type** | [**TestStatusApiType**](TestStatusApiType.md) | Type of the test status. |  |
+| **isSystem** | **kotlin.Boolean** | Indicates whether the test status is a system one. |  |
+| **code** | **kotlin.String** | Code of the test status. |  |
+| **description** | **kotlin.String** | Description of the test status. |  [optional] |
 
 
 

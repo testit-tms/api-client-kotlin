@@ -22,27 +22,36 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
+ * @param defaultValue 
  * @param isCustomValueAllowed 
+ * @param min 
+ * @param max 
  * @param fieldId 
  * @param fieldName 
  * @param helpText 
  * @param type 
  * @param arrayValuesType 
- * @param defaultValue 
  * @param autoCompleteUrl 
  * @param controlType 
  * @param minLength 
  * @param maxLength 
  * @param isRequired 
- * @param min 
- * @param max 
  */
 
 
 data class ExternalFormFieldModel (
 
+    @Json(name = "defaultValue")
+    val defaultValue: kotlin.Any?,
+
     @Json(name = "isCustomValueAllowed")
     val isCustomValueAllowed: kotlin.Boolean,
+
+    @Json(name = "min")
+    val min: kotlin.Any?,
+
+    @Json(name = "max")
+    val max: kotlin.Any?,
 
     @Json(name = "fieldId")
     val fieldId: kotlin.String? = null,
@@ -59,9 +68,6 @@ data class ExternalFormFieldModel (
     @Json(name = "arrayValuesType")
     val arrayValuesType: kotlin.String? = null,
 
-    @Json(name = "defaultValue")
-    val defaultValue: kotlin.Any? = null,
-
     @Json(name = "autoCompleteUrl")
     val autoCompleteUrl: kotlin.String? = null,
 
@@ -75,13 +81,7 @@ data class ExternalFormFieldModel (
     val maxLength: kotlin.Double? = null,
 
     @Json(name = "isRequired")
-    val isRequired: kotlin.Boolean? = null,
-
-    @Json(name = "min")
-    val min: kotlin.Any? = null,
-
-    @Json(name = "max")
-    val max: kotlin.Any? = null
+    val isRequired: kotlin.Boolean? = null
 
 ) {
 

@@ -20,6 +20,7 @@ import ru.testit.kotlin.client.models.BooleanNullableChangedFieldViewModel
 import ru.testit.kotlin.client.models.CustomAttributeChangeModel
 import ru.testit.kotlin.client.models.PeriodViewModelChangedFieldViewModel
 import ru.testit.kotlin.client.models.StringArrayChangedFieldViewModel
+import ru.testit.kotlin.client.models.StringChangedFieldViewModel
 import ru.testit.kotlin.client.models.StringChangedFieldWithDiffsViewModel
 import ru.testit.kotlin.client.models.TestPointChangeViewModelChangedFieldViewModel
 import ru.testit.kotlin.client.models.TestResultChangeViewModelChangedFieldViewModel
@@ -43,6 +44,8 @@ import com.squareup.moshi.JsonClass
  * @param testResults 
  * @param locking 
  * @param hasAutomaticDurationTimer 
+ * @param url 
+ * @param bindDefectsToExternalIssueEnabled 
  * @param attributes 
  */
 
@@ -84,6 +87,12 @@ data class TestPlanChangedFieldsViewModel (
 
     @Json(name = "hasAutomaticDurationTimer")
     val hasAutomaticDurationTimer: BooleanNullableChangedFieldViewModel? = null,
+
+    @Json(name = "url")
+    val url: StringChangedFieldViewModel? = null,
+
+    @Json(name = "bindDefectsToExternalIssueEnabled")
+    val bindDefectsToExternalIssueEnabled: BooleanNullableChangedFieldViewModel? = null,
 
     @Json(name = "attributes")
     val attributes: kotlin.collections.Map<kotlin.String, CustomAttributeChangeModel>? = null

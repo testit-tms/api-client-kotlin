@@ -22,6 +22,7 @@
 | **title** | **kotlin.String** |  |  [optional] |
 | **description** | **kotlin.String** |  |  [optional] |
 | **externalKey** | **kotlin.String** |  |  [optional] |
+| **autoTestCaseGlobalId** | **kotlin.Long** | Global identifier of the auto test case work item linked with the autotest |  [optional] |
 | **modifiedDate** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) |  |  [optional] |
 | **modifiedById** | [**java.util.UUID**](java.util.UUID.md) |  |  [optional] |
 | **lastTestRunId** | [**java.util.UUID**](java.util.UUID.md) |  |  [optional] |

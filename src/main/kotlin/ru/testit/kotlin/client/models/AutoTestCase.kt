@@ -22,18 +22,15 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param title 
- * @param url 
+ * @param globalId Global ID of the auto test case
  */
 
 
-data class PreviewsIssueLinkApiModel (
+data class AutoTestCase (
 
-    @Json(name = "title")
-    val title: kotlin.String,
-
-    @Json(name = "url")
-    val url: kotlin.String
+    /* Global ID of the auto test case */
+    @Json(name = "globalId")
+    val globalId: kotlin.Long
 
 ) {
 
