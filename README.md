@@ -16,6 +16,7 @@
 | 5.6     | 0.8.0-TMS-5.6   |
 | 5.7     | 0.9.4-TMS-5.7   |
 | 5.8     | 0.10.0-TMS-5.8  |
+| 6.0     | 0.10.2-TMS-6.0  |
 | Cloud   | 0.10.1 +        |
 
 1. For current versions, see the releases tab. 
