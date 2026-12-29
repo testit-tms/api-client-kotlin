@@ -59,7 +59,6 @@ import com.squareup.moshi.JsonClass
  * @param links 
  * @param labels 
  * @param tags 
- * @param manualTestId 
  */
 
 
@@ -157,10 +156,7 @@ data class AutoTestApiResult (
     val labels: kotlin.collections.List<LabelApiResult>? = null,
 
     @Json(name = "tags")
-    val tags: kotlin.collections.List<kotlin.String>? = null,
-
-    @Json(name = "manualTestId")
-    val manualTestId: java.util.UUID? = null
+    val tags: kotlin.collections.List<kotlin.String>? = null
 
 ) {
 

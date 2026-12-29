@@ -22,7 +22,7 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * Values: TestCases,CheckLists,SharedSteps,AutoTestCases
+ * Values: TestCases,CheckLists,SharedSteps
  */
 
 @JsonClass(generateAdapter = false)
@@ -35,10 +35,7 @@ enum class WorkItemEntityTypeApiModel(val value: kotlin.String) {
     CheckLists("CheckLists"),
 
     @Json(name = "SharedSteps")
-    SharedSteps("SharedSteps"),
-
-    @Json(name = "AutoTestCases")
-    AutoTestCases("AutoTestCases");
+    SharedSteps("SharedSteps");
 
     /**
      * Override [toString()] to avoid using the enum variable name as the value, and instead use

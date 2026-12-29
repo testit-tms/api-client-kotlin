@@ -22,7 +22,6 @@ import okhttp3.HttpUrl
 import ru.testit.kotlin.client.models.AutoTestNamespacesCountResponse
 import ru.testit.kotlin.client.models.AutoTestResultsForTestRunModel
 import ru.testit.kotlin.client.models.CreateEmptyTestRunApiModel
-import ru.testit.kotlin.client.models.CreateTestRunAndFillByAutoTestCasesApiModel
 import ru.testit.kotlin.client.models.CreateTestRunAndFillByAutoTestsApiModel
 import ru.testit.kotlin.client.models.CreateTestRunAndFillByConfigurationsApiModel
 import ru.testit.kotlin.client.models.CreateTestRunAndFillByWorkItemsApiModel
@@ -64,80 +63,6 @@ open class TestRunsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.baseUrlKey, "http://localhost")
         }
-    }
-
-    /**
-     * POST /api/v2/testRuns/byAutoTestCases
-     * Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter
-     * 
-     * @param createTestRunAndFillByAutoTestCasesApiModel Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)
-     * @return TestRunV2ApiResult
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun apiV2TestRunsByAutoTestCasesPost(createTestRunAndFillByAutoTestCasesApiModel: CreateTestRunAndFillByAutoTestCasesApiModel? = null) : TestRunV2ApiResult {
-        val localVarResponse = apiV2TestRunsByAutoTestCasesPostWithHttpInfo(createTestRunAndFillByAutoTestCasesApiModel = createTestRunAndFillByAutoTestCasesApiModel)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as TestRunV2ApiResult
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * POST /api/v2/testRuns/byAutoTestCases
-     * Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter
-     * 
-     * @param createTestRunAndFillByAutoTestCasesApiModel Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)
-     * @return ApiResponse<TestRunV2ApiResult?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    fun apiV2TestRunsByAutoTestCasesPostWithHttpInfo(createTestRunAndFillByAutoTestCasesApiModel: CreateTestRunAndFillByAutoTestCasesApiModel?) : ApiResponse<TestRunV2ApiResult?> {
-        val localVariableConfig = apiV2TestRunsByAutoTestCasesPostRequestConfig(createTestRunAndFillByAutoTestCasesApiModel = createTestRunAndFillByAutoTestCasesApiModel)
-
-        return request<CreateTestRunAndFillByAutoTestCasesApiModel, TestRunV2ApiResult>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation apiV2TestRunsByAutoTestCasesPost
-     *
-     * @param createTestRunAndFillByAutoTestCasesApiModel Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)
-     * @return RequestConfig
-     */
-    fun apiV2TestRunsByAutoTestCasesPostRequestConfig(createTestRunAndFillByAutoTestCasesApiModel: CreateTestRunAndFillByAutoTestCasesApiModel?) : RequestConfig<CreateTestRunAndFillByAutoTestCasesApiModel> {
-        val localVariableBody = createTestRunAndFillByAutoTestCasesApiModel
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Content-Type"] = "application/json"
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/api/v2/testRuns/byAutoTestCases",
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
     }
 
     /**

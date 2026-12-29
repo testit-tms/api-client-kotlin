@@ -2,8 +2,8 @@
 
 
 # Настройка переменных
-FILE_NAME="cloud-swagger.json"
-NEW_VERSION="0.10.1-TMS-6.0"
+FILE_NAME="swagger_6_0_v2.json"
+NEW_VERSION="0.10.2-TMS-6.0"
 GENERATOR="openapi-generator-cli-7.18.0.jar"
 
 if [ ! -f ".swagger/$FILE_NAME" ]; then

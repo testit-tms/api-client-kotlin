@@ -4,7 +4,6 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**apiV2TestRunsByAutoTestCasesPost**](TestRunsApi.md#apiV2TestRunsByAutoTestCasesPost) | **POST** /api/v2/testRuns/byAutoTestCases | Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter |
 | [**apiV2TestRunsDelete**](TestRunsApi.md#apiV2TestRunsDelete) | **DELETE** /api/v2/testRuns | Delete multiple test runs |
 | [**apiV2TestRunsIdAutoTestsNamespacesGet**](TestRunsApi.md#apiV2TestRunsIdAutoTestsNamespacesGet) | **GET** /api/v2/testRuns/{id}/autoTestsNamespaces | Get autotest classes and namespaces in test run |
 | [**apiV2TestRunsIdDelete**](TestRunsApi.md#apiV2TestRunsIdDelete) | **DELETE** /api/v2/testRuns/{id} | Delete test run |
@@ -31,56 +30,6 @@ All URIs are relative to *http://localhost*
 | [**stopTestRun**](TestRunsApi.md#stopTestRun) | **POST** /api/v2/testRuns/{id}/stop | Stop TestRun |
 | [**updateEmpty**](TestRunsApi.md#updateEmpty) | **PUT** /api/v2/testRuns | Update empty TestRun |
 
-
-<a id="apiV2TestRunsByAutoTestCasesPost"></a>
-# **apiV2TestRunsByAutoTestCasesPost**
-> TestRunV2ApiResult apiV2TestRunsByAutoTestCasesPost(createTestRunAndFillByAutoTestCasesApiModel)
-
-Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter
-
-### Example
-```kotlin
-// Import classes:
-//import ru.testit.kotlin.client.infrastructure.*
-//import ru.testit.kotlin.client.models.*
-
-val apiInstance = TestRunsApi()
-val createTestRunAndFillByAutoTestCasesApiModel : CreateTestRunAndFillByAutoTestCasesApiModel =  // CreateTestRunAndFillByAutoTestCasesApiModel | Test run model with a filter for work items of type \"AutoTestCases\" and configuration IDs
-try {
-    val result : TestRunV2ApiResult = apiInstance.apiV2TestRunsByAutoTestCasesPost(createTestRunAndFillByAutoTestCasesApiModel)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling TestRunsApi#apiV2TestRunsByAutoTestCasesPost")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TestRunsApi#apiV2TestRunsByAutoTestCasesPost")
-    e.printStackTrace()
-}
-```
-
-### Parameters
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **createTestRunAndFillByAutoTestCasesApiModel** | [**CreateTestRunAndFillByAutoTestCasesApiModel**](CreateTestRunAndFillByAutoTestCasesApiModel.md)| Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs | [optional] |
-
-### Return type
-
-[**TestRunV2ApiResult**](TestRunV2ApiResult.md)
-
-### Authorization
-
-
-Configure PrivateToken:
-    ApiClient.apiKey["Authorization"] = ""
-    ApiClient.apiKeyPrefix["Authorization"] = ""
-Configure Cookies:
-    ApiClient.apiKey["session"] = ""
-    ApiClient.apiKeyPrefix["session"] = ""
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
 
 <a id="apiV2TestRunsDelete"></a>
 # **apiV2TestRunsDelete**
